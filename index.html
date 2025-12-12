@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест обновления профиля</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            border: 2px solid #e3f2fd;
+            border-radius: 10px;
+            background: #f8fdff;
+        }
+
+        .section h2 {
+            color: #1976d2;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #e3f2fd;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload-input {
+            display: none;
+        }
+
+        .file-upload-label {
+            display: block;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #6c757d;
+        }
+
+        .file-upload-label:hover {
+            background: #e9ecef;
+            border-color: #4facfe;
+        }
+
+        .file-upload-label.has-file {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .avatar-preview {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .avatar-preview img {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 50%;
+            border: 3px solid #4facfe;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .response {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border-left: 4px solid #4facfe;
+        }
+
+        .response.success {
+            background: #d4edda;
+            border-left-color: #28a745;
+            color: #155724;
+        }
+
+        .response.error {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+
+        .token-section {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .token-input {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px 20px;
+            margin-top: 20px;
+        }
+
+        .user-info strong {
+            color: #333;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4facfe;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn-group .btn {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🔧 Тестирование профиля</h1>
+        <p>Обновление данных пользователя и аватара</p>
+    </div>
+
+    <div class="content">
+        <!-- Секция авторизации -->
+        <div class="section">
+            <h2>🔑 Авторизация</h2>
+            <div class="form-group">
+                <label for="token">JWT Token:</label>
+                <input type="text" id="token" class="token-input" placeholder="Введите ваш JWT токен..." style="font-family: monospace;">
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="getProfile()">Получить профиль</button>
+                <button class="btn btn-primary" onclick="testLogin()">Тестовый логин</button>
+            </div>
+        </div>
+
+        <!-- Секция обновления профиля -->
+        <div class="section">
+            <h2>👤 Обновление профиля</h2>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="username">Имя пользователя:</label>
+                    <input type="text" id="username" name="username" placeholder="Введите новое имя пользователя">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Введите новый email">
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">О себе:</label>
+                    <textarea id="bio" name="bio" placeholder="Расскажите о себе..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Аватар:</label>
+                    <div class="file-upload">
+                        <input type="file" id="avatar" class="file-upload-input" accept="image/jpeg,image/png,image/gif,image/webp">
+                        <label for="avatar" class="file-upload-label" id="fileLabel">
+                            📁 Выберите файл аватара (JPEG, PNG, GIF, WebP, макс. 5MB)
+                        </label>
+                    </div>
+                    <div class="avatar-preview" id="avatarPreview"></div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary" onclick="updateProfile()">
+                        💾 Обновить профиль
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="updateProfileJson()">
+                        📝 Обновить только данные (JSON)
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="updateAvatarOnly()">
+                        🖼️ Обновить только аватар
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Секция смены пароля -->
+        <div class="section">
+            <h2>🔒 Смена пароля</h2>
+            <div class="form-group">
+                <label for="oldPassword">Текущий пароль:</label>
+                <input type="password" id="oldPassword" placeholder="Введите текущий пароль">
+            </div>
+            <div class="form-group">
+                <label for="newPassword">Новый пароль:</label>
+                <input type="password" id="newPassword" placeholder="Введите новый пароль">
+            </div>
+            <button class="btn btn-primary" onclick="changePassword()">Сменить пароль</button>
+        </div>
+
+        <!-- Секция информации о пользователе -->
+        <div class="section">
+            <h2>📊 Информация о пользователе</h2>
+            <div id="userInfo">
+                <p style="text-align: center; color: #6c757d;">Информация будет загружена после авторизации</p>
+            </div>
+        </div>
+
+        <!-- Секция ответа сервера -->
+        <div class="section">
+            <h2>📡 Ответ сервера</h2>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Отправка запроса...</p>
+            </div>
+            <div id="response" class="response"></div>
+        </div>
+
+        <!-- Секция тестовых данных -->
+        <div class="section">
+            <h2>🧪 Тестовые данные</h2>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="fillTestData()">Заполнить тестовые данные</button>
+                <button class="btn btn-danger" onclick="clearAll()">Очистить всё</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Базовый URL API
+    const API_BASE = 'http://localhost:8080';
+
+    // Элементы DOM
+    const tokenInput = document.getElementById('token');
+    const usernameInput = document.getElementById('username');
+    const emailInput = document.getElementById('email');
+    const bioInput = document.getElementById('bio');
+    const avatarInput = document.getElementById('avatar');
+    const fileLabel = document.getElementById('fileLabel');
+    const avatarPreview = document.getElementById('avatarPreview');
+    const oldPasswordInput = document.getElementById('oldPassword');
+    const newPasswordInput = document.getElementById('newPassword');
+    const userInfo = document.getElementById('userInfo');
+    const responseDiv = document.getElementById('response');
+    const loadingDiv = document.getElementById('loading');
+
+    // Обработчик выбора файла
+    avatarInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            fileLabel.textContent = `✅ Выбран файл: ${file.name}`;
+            fileLabel.classList.add('has-file');
+
+            // Превью изображения
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                avatarPreview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+            };
+            reader.readAsDataURL(file);
+        } else {
+            fileLabel.textContent = '📁 Выберите файл аватара (JPEG, PNG, GIF, WebP, макс. 5MB)';
+            fileLabel.classList.remove('has-file');
+            avatarPreview.innerHTML = '';
+        }
+    });
+
+    // Функции для работы с API
+    async function apiCall(url, options = {}) {
+        showLoading();
+        clearResponse();
+
+        try {
+            const response = await fetch(`${API_BASE}${url}`, {
+                headers: {
+                    'Authorization': `Bearer ${getToken()}`,
+                    ...options.headers
+                },
+                ...options
+            });
+
+            const data = await response.json();
+
+            hideLoading();
+            showResponse(data, response.ok);
+
+            return { data, ok: response.ok, status: response.status };
+        } catch (error) {
+            hideLoading();
+            showResponse({ error: `Ошибка сети: ${error.message}` }, false);
+            return { data: null, ok: false, status: 0 };
+        }
+    }
+
+    // Получить профиль
+    async function getProfile() {
+        const result = await apiCall('/profile');
+        if (result.ok && result.data) {
+            displayUserInfo(result.data);
+            fillFormWithUserData(result.data);
+        }
+    }
+
+    // Обновить профиль (multipart/form-data)
+    async function updateProfile() {
+        const formData = new FormData();
+
+        if (usernameInput.value) formData.append('username', usernameInput.value);
+        if (emailInput.value) formData.append('email', emailInput.value);
+        if (bioInput.value) formData.append('bio', bioInput.value);
+
+        const avatarFile = avatarInput.files[0];
+        if (avatarFile) formData.append('avatar', avatarFile);
+
+        const result = await apiCall('/profile', {
+            method: 'PUT',
+            body: formData
+        });
+
+        if (result.ok && result.data) {
+            displayUserInfo(result.data);
+        }
+    }
+
+    // Обновить профиль (JSON)
+    async function updateProfileJson() {
+        const data = {};
+
+        if (usernameInput.value) data.username = usernameInput.value;
+        if (emailInput.value) data.email = emailInput.value;
+        if (bioInput.value) data.bio = bioInput.value;
+
+        const result = await apiCall('/profile', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (result.ok && result.data) {
+            displayUserInfo(result.data);
+        }
+    }
+
+    // Обновить только аватар
+    async function updateAvatarOnly() {
+        const avatarFile = avatarInput.files[0];
+        if (!avatarFile) {
+            showResponse({ error: 'Выберите файл аватара' }, false);
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('avatar', avatarFile);
+
+        const result = await apiCall('/profile/avatar', {
+            method: 'POST',
+            body: formData
+        });
+
+        if (result.ok && result.data) {
+            displayUserInfo(result.data);
+        }
+    }
+
+    // Сменить пароль
+    async function changePassword() {
+        if (!oldPasswordInput.value || !newPasswordInput.value) {
+            showResponse({ error: 'Заполните оба поля пароля' }, false);
+            return;
+        }
+
+        const result = await apiCall('/profile/password', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                old_password: oldPasswordInput.value,
+                new_password: newPasswordInput.value
+            })
+        });
+
+        if (result.ok) {
+            oldPasswordInput.value = '';
+            newPasswordInput.value = '';
+        }
+    }
+
+    // Тестовый логин (замените на реальные данные)
+    async function testLogin() {
+        // Пример тестового логина - замените на ваши реальные данные
+        const testCredentials = {
+            email: 'test@example.com',
+            password: 'password123'
+        };
+
+        try {
+            showLoading();
+            const response = await fetch(`${API_BASE}/auth/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(testCredentials)
+            });
+
+            const data = await response.json();
+            hideLoading();
+
+            if (response.ok && data.access_token) {
+                tokenInput.value = data.access_token;
+                showResponse({ message: 'Успешный логин! Токен сохранен.' }, true);
+                getProfile(); // Загружаем профиль после логина
+            } else {
+                showResponse(data, false);
+            }
+        } catch (error) {
+            hideLoading();
+            showResponse({ error: `Ошибка логина: ${error.message}` }, false);
+        }
+    }
+
+    // Вспомогательные функции
+    function getToken() {
+        return tokenInput.value.trim();
+    }
+
+    function showLoading() {
+        loadingDiv.style.display = 'block';
+    }
+
+    function hideLoading() {
+        loadingDiv.style.display = 'none';
+    }
+
+    function clearResponse() {
+        responseDiv.innerHTML = '';
+        responseDiv.className = 'response';
+    }
+
+    function showResponse(data, isSuccess) {
+        responseDiv.innerHTML = `
+                <strong>${isSuccess ? '✅ Успех' : '❌ Ошибка'}:</strong>
+                <pre style="margin-top: 10px; white-space: pre-wrap; word-wrap: break-word;">${JSON.stringify(data, null, 2)}</pre>
+            `;
+        responseDiv.className = `response ${isSuccess ? 'success' : 'error'}`;
+    }
+
+    function displayUserInfo(user) {
+        userInfo.innerHTML = `
+                <div class="user-info">
+                    <strong>ID:</strong> <span>${user.id}</span>
+                    <strong>Имя пользователя:</strong> <span>${user.username}</span>
+                    <strong>Email:</strong> <span>${user.email}</span>
+                    <strong>О себе:</strong> <span>${user.bio || 'Не указано'}</span>
+                    <strong>Аватар:</strong> <span>${user.avatar_url ? '✅ Загружен' : '❌ Отсутствует'}</span>
+                    <strong>Создан:</strong> <span>${new Date(user.created_at).toLocaleString()}</span>
+                    <strong>Обновлен:</strong> <span>${new Date(user.updated_at).toLocaleString()}</span>
+                </div>
+                ${user.avatar_url ? `
+                    <div style="text-align: center; margin-top: 20px;">
+                        <img src="${user.avatar_url}" alt="Аватар" style="max-width: 150px; border-radius: 50%; border: 3px solid #4facfe;">
+                    </div>
+                ` : ''}
+            `;
+    }
+
+    function fillFormWithUserData(user) {
+        usernameInput.value = user.username || '';
+        emailInput.value = user.email || '';
+        bioInput.value = user.bio || '';
+    }
+
+    function fillTestData() {
+        usernameInput.value = 'test_user_' + Math.random().toString(36).substr(2, 5);
+        emailInput.value = `test_${Math.random().toString(36).substr(2, 5)}@example.com`;
+        bioInput.value = 'Это тестовая информация о пользователе, заполненная автоматически.';
+        showResponse({ message: 'Тестовые данные заполнены!' }, true);
+    }
+
+    function clearAll() {
+        usernameInput.value = '';
+        emailInput.value = '';
+        bioInput.value = '';
+        avatarInput.value = '';
+        oldPasswordInput.value = '';
+        newPasswordInput.value = '';
+        fileLabel.textContent = '📁 Выберите файл аватара (JPEG, PNG, GIF, WebP, макс. 5MB)';
+        fileLabel.classList.remove('has-file');
+        avatarPreview.innerHTML = '';
+        userInfo.innerHTML = '<p style="text-align: center; color: #6c757d;">Информация будет загружена после авторизации</p>';
+        clearResponse();
+        showResponse({ message: 'Все поля очищены!' }, true);
+    }
+
+    // Проверяем наличие токена при загрузке (например, из localStorage)
+    window.addEventListener('load', function() {
+        const savedToken = localStorage.getItem('jwt_token');
+        if (savedToken) {
+            tokenInput.value = savedToken;
+            getProfile();
+        }
+    });
+
+    // Сохраняем токен при изменении
+    tokenInput.addEventListener('change', function() {
+        if (tokenInput.value) {
+            localStorage.setItem('jwt_token', tokenInput.value);
+        }
+    });
+</script>
+</body>
+</html>
